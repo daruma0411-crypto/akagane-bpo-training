@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BPO営業研修 - 講師用</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pri:#1a365d;--acc:#2b6cb0;--acc-l:#ebf8ff;
+  --g50:#f7fafc;--g100:#edf2f7;--g200:#e2e8f0;--g300:#cbd5e0;
+  --g500:#a0aec0;--g600:#718096;--g700:#4a5568;--g800:#2d3748;--g900:#1a202c;
+  --ok:#276749;--ok-bg:#f0fff4;--ng:#822727;--ng-bg:#fff5f5;
+  --warn:#744210;--warn-bg:#fffff0;--pur:#553c9a;--pur-bg:#faf5ff;
+  --org:#c05621;--org-bg:#fffaf0;
+}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Segoe UI','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#111}
+.deck{position:relative;width:100%;height:100%}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:none;flex-direction:column;background:#fff;overflow-y:auto;overflow-x:hidden;padding:36px 56px}
+.slide.active{display:flex}
+.slide-cover{background:linear-gradient(135deg,var(--pri) 0%,#2c5282 50%,var(--acc) 100%);color:#fff;justify-content:center;align-items:center;text-align:center}
+.slide-ch{background:var(--pri);color:#fff;justify-content:center;align-items:flex-start}
+.slide-gw{background:linear-gradient(135deg,#553c9a,#805ad5);color:#fff;justify-content:center;align-items:flex-start}
+.nav{position:fixed;bottom:14px;right:22px;z-index:100;display:flex;align-items:center;gap:10px}
+.nav button{background:rgba(0,0,0,.5);border:none;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px}
+.nav button:hover{background:rgba(0,0,0,.7)}
+.nav .counter{color:rgba(255,255,255,.7);font-size:12px;font-weight:600}
+h1{font-size:40px;font-weight:800;line-height:1.3}
+h2{font-size:28px;font-weight:800;color:var(--g900);margin-bottom:14px}
+h3{font-size:19px;font-weight:700;color:var(--pri);margin-bottom:10px;padding-left:12px;border-left:3px solid var(--acc)}
+h4{font-size:15px;font-weight:700;color:var(--g800);margin:10px 0 5px}
+p{font-size:14px;line-height:1.7;color:var(--g800)}
+.sub{font-size:18px;opacity:.85;margin-top:8px}
+.meta{font-size:13px;opacity:.5;margin-top:8px}
+.label{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:4px 18px;font-size:11px;letter-spacing:2px;margin-bottom:16px}
+.ch-label{display:inline-block;background:rgba(255,255,255,.2);border-radius:4px;padding:3px 14px;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:12px}
+.content{flex:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th{background:var(--pri);color:#fff;padding:7px 11px;text-align:left;font-size:12px;font-weight:600}
+td{padding:6px 11px;border-bottom:1px solid var(--g200);vertical-align:top}
+tr:nth-child(even){background:var(--g50)}
+.co{border-radius:8px;padding:12px 16px;margin:8px 0;font-size:13px;line-height:1.6}
+.co-b{background:var(--acc-l);border-left:4px solid var(--acc);color:#2a4365}
+.co-g{background:var(--ok-bg);border-left:4px solid #38a169;color:var(--ok)}
+.co-y{background:var(--warn-bg);border-left:4px solid #d69e2e;color:var(--warn)}
+.co-r{background:var(--ng-bg);border-left:4px solid #e53e3e;color:var(--ng)}
+.co-p{background:var(--pur-bg);border-left:4px solid #805ad5;color:var(--pur)}
+.co-o{background:var(--org-bg);border-left:4px solid #dd6b20;color:var(--org)}
+.co strong{display:block;margin-bottom:2px}
+/* Instructor styles */
+.slide-instr{border:4px solid #c53030}
+.instr-badge{position:absolute;top:10px;right:14px;background:#c53030;color:#fff;font-size:9px;font-weight:800;padding:3px 12px;border-radius:4px;letter-spacing:2px;z-index:10}
+.co-i{background:#fff5f5;border:2px dashed #c53030;color:#742a2a;border-radius:8px;padding:10px 14px;margin:8px 0;font-size:12px;line-height:1.6}
+.co-i strong{color:#c53030;display:block;margin-bottom:2px}
+.co-i .point{background:#c53030;color:#fff;font-size:9px;font-weight:800;padding:1px 8px;border-radius:3px;margin-right:4px;letter-spacing:1px}
+.dl{margin:6px 0;font-size:12px}
+.dl-r{display:flex;gap:6px;margin-bottom:4px;align-items:flex-start}
+.dl-w{flex-shrink:0;width:40px;font-weight:700;font-size:10px;text-align:right;padding-top:3px}
+.dl-w.s{color:var(--acc)}.dl-w.c{color:#9b2c2c}
+.dl-t{flex:1;padding:4px 8px;border-radius:4px;font-size:11px;line-height:1.5}
+.dl-t.sb{background:var(--acc-l)}.dl-t.cb{background:#fff5f5}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.vs-l{background:#fff5f5;border:1px solid #fed7d7;border-radius:8px;padding:12px 14px;font-size:13px}
+.vs-r{background:#f0fff4;border:1px solid #c6f6d5;border-radius:8px;padding:12px 14px;font-size:13px}
+.vs-l h4{color:var(--ng);margin:0 0 5px;font-size:13px}
+.vs-r h4{color:var(--ok);margin:0 0 5px;font-size:13px}
+.pm{border:2px solid var(--g200);border-radius:8px;overflow:hidden;margin:8px 0;font-size:12px}
+.pm-r{display:flex;border-bottom:1px solid var(--g200)}
+.pm-r:last-child{border:0}
+.pm-t{width:72px;padding:8px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.pm-c{flex:1;padding:7px 12px}
+.pm-c .n{font-weight:700;font-size:12px}
+.pm-c .d{color:var(--g600);font-size:11px}
+.pm-hl{background:#fffbeb;border:2px solid #f6ad55}
+.badge{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:700}
+.b-s{background:#fed7d7;color:#822727}.b-b{background:#c6f6d5;color:#22543d}
+.b-g{background:#e2e8f0;color:#4a5568}.b-t{background:#e9d8fd;color:#553c9a}
+.flow{display:flex;align-items:center;gap:5px;margin:8px 0;flex-wrap:wrap}
+.fl{background:var(--acc);color:#fff;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap}
+.fl.hl{background:#dd6b20}
+.fa{color:var(--g500);font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.card{background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:10px 12px;font-size:12px}
+.card strong{color:var(--pri);font-size:13px}
+.sc{background:#fff;border:2px solid var(--g300);border-radius:10px;padding:14px 18px;margin:8px 0;font-size:12px;position:relative}
+.sc::before{content:'SCENARIO';position:absolute;top:-9px;left:16px;background:var(--g700);color:#fff;font-size:9px;font-weight:700;letter-spacing:2px;padding:2px 10px;border-radius:3px}
+.sc h4{margin-top:4px;font-size:14px;color:var(--g900)}
+/* Timeline arrow */
+.evo{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:8px 0}
+.evo-item{background:var(--acc-l);border:1px solid #bee3f8;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:600;color:var(--acc);white-space:nowrap}
+.evo-item.cur{background:#dd6b20;color:#fff;border-color:#dd6b20}
+.evo-arr{color:var(--g400);font-size:12px}
+/* Case study */
+.case{border:2px solid var(--acc);border-radius:10px;padding:16px 18px;margin:8px 0;background:var(--acc-l);font-size:13px}
+.case h4{color:var(--acc);margin:0 0 6px;font-size:14px}
+.case-phase{display:flex;gap:10px;margin:8px 0}
+.case-p{flex:1;background:#fff;border-radius:6px;padding:10px 12px;font-size:12px;border:1px solid var(--g200)}
+.case-p strong{display:block;color:var(--acc);font-size:11px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ===== S1: COVER ===== -->
+<div class="slide slide-cover active">
+  <div class="label">NEW SALES TRAINING PROGRAM</div>
+  <h1>サービス売りからBPO売りへ</h1>
+  <div class="sub">新人営業向け BPO思考 研修プログラム</div>
+  <div class="meta">株式会社あかがね | AKAGANE INC. &emsp;|&emsp; 講師用</div>
+</div>
+
+<!-- ===== S2: GOAL ===== -->
+<div class="slide">
+  <div class="content">
+    <h2>この研修のゴール</h2>
+    <div class="co co-b" style="font-size:16px;padding:20px;margin-top:12px">
+      <strong style="font-size:18px">あかがねのサービスの上位にある「BPO」という概念を理解し、</strong>
+      お客様のビジネスプロセス全体を引き受ける視点で提案できる営業になること。
+    </div>
+    <table style="margin-top:20px">
+      <thead><tr><th>時間</th><th>内容</th><th>形式</th></tr></thead>
+      <tbody>
+        <tr><td>60分</td><td>Ch.0〜2 講義（サービスとBPO / ポジショニング / 営業フレームワーク）</td><td>講義</td></tr>
+        <tr><td>30分</td><td>GW1「これ、BPOですよね？」案件仕分け</td><td>グループワーク</td></tr>
+        <tr><td>40分</td><td>GW2 ヒアリング・ロールプレイ</td><td>ロールプレイ</td></tr>
+        <tr><td>50分</td><td>GW3 BPO提案書を作れ</td><td>グループワーク</td></tr>
+        <tr><td>20分</td><td>全体振り返り</td><td>ディスカッション</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== S3: CH0 TITLE ===== -->
+<div class="slide slide-ch">
+  <div class="ch-label">CHAPTER 0</div>
+  <h1>サービスとBPO</h1>
+  <div class="sub">個別サービスの集合体ではなく、ビジネスプロセスを引き受けるという考え方</div>
+  <div class="co-i" style="position:absolute;bottom:20px;left:56px;right:56px">
+    <span class="point">進行</span> 「まず最初に、BPOって何？という話から入ります。難しい話じゃないので安心してください」くらいのトーンで。
+  </div>
+</div>
+
+<!-- ===== S4: WHAT IS BPO ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>BPO（ビジネス・プロセス・アウトソーシング）とは</h3>
+    <div class="vs">
+      <div class="vs-l">
+        <h4>サービス売り = 「作業」の受託</h4>
+        <p>お客様が定義した成果物を、指定された仕様で納品する。</p>
+        <p style="font-size:12px;margin-top:6px">例：カタログ翻訳120P、Web制作30P、ポスター3枚</p>
+        <p style="font-size:12px;color:var(--ng);margin-top:6px">→ 競争軸は<strong>価格・納期・品質</strong>（コモディティ化しやすい）</p>
+      </div>
+      <div class="vs-r">
+        <h4>BPO売り = 「プロセス」の受託</h4>
+        <p>お客様のビジネスプロセスの一部または全体を継続的に引き受ける。</p>
+        <p style="font-size:12px;margin-top:6px">例：商品情報の管理→多言語化→各チャネル配信を一括運用</p>
+        <p style="font-size:12px;color:var(--ok);margin-top:6px">→ 競争軸は<strong>プロセス最適化・属人化排除・継続改善</strong></p>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th></th><th>サービス</th><th>BPO</th></tr></thead>
+      <tbody>
+        <tr><td><strong>契約</strong></td><td>案件単発</td><td>年間契約（SLA付き）</td></tr>
+        <tr><td><strong>提案先</strong></td><td>制作部門・購買部門</td><td>事業部長・経営層</td></tr>
+        <tr><td><strong>提案内容</strong></td><td>「この案件いくらです」</td><td>「年間の業務コストを30%削減」</td></tr>
+        <tr><td><strong>替えやすさ</strong></td><td>高い（他社に替えやすい）</td><td>低い（プロセスごと移管は大変）</td></tr>
+        <tr><td><strong>関係性</strong></td><td>発注先 &#8594; 業者</td><td>パートナー &#8594; 戦略的外部機能</td></tr>
+      </tbody>
+    </table>
+    <div class="co-i">
+      <span class="point">じっくり</span> ここが研修の土台。左右を指しながら「皆さんの今の営業はどっちですか？」と問いかける。全員が「左」と答えるはず。「今日の研修で右の考え方を身につけます」と繋げる。<br>
+      <span class="point">口語</span> 「替えやすさの行を見てください。サービスだとすぐ他社に乗り換えられるけど、BPOだとプロセスごと預かるので簡単には切れない。これが年間契約に繋がる理由です」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S5: AKAGANE SERVICE EVOLUTION ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>あかがねのサービスの変遷 &#8212; 60年の進化</h3>
+    <p style="margin-bottom:6px">時代の環境変化とともにサービスを拡げ、お客様の課題に<strong>一気通貫</strong>で応えてきた歴史。</p>
+    <div class="evo">
+      <div class="evo-item" style="background:#e9d8fd;border-color:#d6bcfa;color:#553c9a">取説・技術資料</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">印刷</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">写植</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">編集</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item" style="background:#fed7d7;border-color:#feb2b2;color:#822727">駐在</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">DTP</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">翻訳</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item" style="background:#e9d8fd;border-color:#d6bcfa;color:#553c9a">カタログ</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">オフショア</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">デザイン</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">デジタルカタログ</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">Web</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">スクラッチシステム構築</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">PIMシステム導入支援</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item">商品マスタ作成運用</div><span class="evo-arr">&#9654;</span>
+      <div class="evo-item cur">パッケージシステム</div>
+    </div>
+    <p style="font-size:11px;color:var(--g600);margin-top:2px">
+      <span style="display:inline-block;width:12px;height:12px;background:#e9d8fd;border:1px solid #d6bcfa;border-radius:3px;vertical-align:middle;margin-right:3px"></span>媒体 &emsp;
+      <span style="display:inline-block;width:12px;height:12px;background:#fed7d7;border:1px solid #feb2b2;border-radius:3px;vertical-align:middle;margin-right:3px"></span>駐在（顧客先常駐型）&emsp;
+      <span style="display:inline-block;width:12px;height:12px;background:var(--acc-l);border:1px solid #bee3f8;border-radius:3px;vertical-align:middle;margin-right:3px"></span>スキル・サービス
+    </p>
+    <div class="co co-o">
+      <strong>ポイント：サービスは「足し算」で増えてきた</strong>
+      お客様の課題が変わるたびに、新しいサービスを追加してきた。<br>
+      しかし個々のサービスを足しただけでは「サービスのメニュー表」でしかない。<br>
+      <strong>これらを束ねて「プロセスとして引き受ける」のがBPOという上位概念。</strong>
+    </div>
+    <div class="co-i">
+      <span class="point">じっくり</span> 指で一つずつ追いながら「最初は取説だけだったのが、こうやって増えてきた。皆さんが入社した時にはもうこれだけある。でもこれ、バラバラに売ったらただのメニュー表です」と繋げる。<br>
+      <span class="point">口語</span> 「紫色が媒体、つまりモノ。赤が駐在、お客さんのところに入り込む形。青がスキル。これ全部バラバラに見えるけど、次のスライドで一つの概念にまとまります」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S6: BPO AS UPPER CONCEPT ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>サービスの上位にBPOがある</h3>
+    <div style="text-align:center;margin:12px 0">
+      <div style="display:inline-block;text-align:left">
+        <div style="background:var(--pri);color:#fff;padding:16px 60px;border-radius:10px 10px 0 0;text-align:center;font-weight:800;font-size:18px">
+          BPO（ビジネスプロセスの受託）
+        </div>
+        <div style="display:flex;gap:2px;margin-top:2px">
+          <div style="flex:1;background:var(--acc-l);padding:9px 6px;text-align:center;font-size:11px;font-weight:600;border-radius:0 0 0 8px">駐在</div>
+          <div style="flex:1;background:var(--acc-l);padding:9px 6px;text-align:center;font-size:11px;font-weight:600">編集・DTP</div>
+          <div style="flex:1;background:var(--acc-l);padding:9px 6px;text-align:center;font-size:11px;font-weight:600">翻訳</div>
+          <div style="flex:1;background:var(--acc-l);padding:9px 6px;text-align:center;font-size:11px;font-weight:600">デザイン</div>
+          <div style="flex:1;background:var(--acc-l);padding:9px 6px;text-align:center;font-size:11px;font-weight:600">Web</div>
+          <div style="flex:1;background:var(--acc-l);padding:9px 6px;text-align:center;font-size:11px;font-weight:600">システム</div>
+          <div style="flex:1;background:var(--acc-l);padding:9px 6px;text-align:center;font-size:11px;font-weight:600">印刷</div>
+          <div style="flex:1;background:var(--acc-l);padding:9px 6px;text-align:center;font-size:11px;font-weight:600;border-radius:0 0 8px 0">DB管理</div>
+        </div>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h4>なぜBPO視点が必要か &#8212; お客様のメリット</h4>
+        <p style="font-size:13px">
+          &#10004; 属人化リスクの排除（担当者が辞めても業務が止まらない）<br>
+          &#10004; 複数業者への分散発注のムダがなくなる<br>
+          &#10004; データの一元管理でミス・不整合がゼロに<br>
+          &#10004; コア業務（企画・営業）に集中できる
+        </p>
+      </div>
+      <div>
+        <h4>なぜBPO視点が必要か &#8212; あかがねの生き残り</h4>
+        <p style="font-size:13px">
+          &#10004; 案件単発から年間契約へ（安定収益）<br>
+          &#10004; 価格競争から価値競争へ<br>
+          &#10004; スイッチングコストが上がり、替えが利かない存在に<br>
+          &#10004; AIを組み込んだBPO 2.0で次世代の差別化
+        </p>
+        <h4 style="margin-top:10px">お客様側の企業防衛の視点</h4>
+        <p style="font-size:12px;color:var(--ng)">
+          &#9888; 1社購買への集中リスク（大手BPOに依存すると主導権を失う）<br>
+          &#9888; あかがねのような中堅パートナーを持つことが<strong>調達リスク分散</strong>になる
+        </p>
+      </div>
+    </div>
+    <div class="co-i">
+      <span class="point">じっくり</span> 図を指して「上にBPOがあって、下に個別サービスがある。今まではこの下の一個一個を売ってた。これからは上の枠ごと提案する」<br>
+      <span class="point">口語</span> 企業防衛のくだりは軽く触れる程度でOK。「お客さんの調達部門は、1社に依存しすぎるのを嫌がります。大手に全部任せると言いなりになるリスクがある。そこにあかがねが入る意味がある」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S7: BPO INDUSTRY + ACCENTURE ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>BPO業界の変遷 &#8212; 世界はどう動いているか</h3>
+    <table style="font-size:12px">
+      <thead><tr><th>年代</th><th>出来事</th><th>影響</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1990s</strong></td><td>BPO誕生（コダック→IBM外注が転機）</td><td>「コア以外は外に出していい」概念の誕生</td></tr>
+        <tr><td><strong>2000s</strong></td><td>オフショアBPO全盛（インド・フィリピン）</td><td>人件費1/5。市場3倍成長</td></tr>
+        <tr><td><strong>2008</strong></td><td>リーマンショック</td><td>予想に反しBPO市場は<strong>拡大</strong>（コスト削減需要で加速）</td></tr>
+        <tr><td><strong>2012-15</strong></td><td>RPA登場</td><td>「ロボットがいればBPO不要」論 → 取り込んだ企業が勝利</td></tr>
+        <tr><td><strong>2019</strong></td><td>アクセンチュアがSynOps発表</td><td>AI×人間のハイブリッドBPO基盤に3.5億ドル投資</td></tr>
+        <tr><td><strong>2023</strong></td><td>生成AI登場</td><td>アクセンチュアが30億ドル投資。GenAI売上は前年比3倍に</td></tr>
+        <tr><td><strong>2025</strong></td><td>アクセンチュア全事業統合</td><td>コンサル/IT/BPOの境界が消えた。「丸ごと変革」へ</td></tr>
+      </tbody>
+    </table>
+    <div class="cols" style="margin-top:4px">
+      <div class="co co-r" style="margin:0;font-size:12px"><strong>変われなかった企業の末路</strong>Conduent（株価-90%）/ EDS（解体）/ Capita（株価-95%）<br>→ 技術を取り込めなかった企業は確実に淘汰される</div>
+      <div class="co co-y" style="margin:0;font-size:12px"><strong>日本のBPO市場</strong>2024年度 <strong>5兆786億円</strong>（前年比+4.0%）<br>中堅企業への拡大 + 生成AI活用が成長ドライバー</div>
+    </div>
+    <div class="co-i">
+      <span class="point">サラッと</span> 表をざっと読み上げる程度。細かい数字は覚えなくていい。「世界的にBPOは拡大し続けている、不況でも伸びる、というのがポイント」と一言まとめて次へ。<br>
+      <span class="point">口語</span> 淘汰された企業のところだけ強調：「変われなかった会社は株価90%下落とか、消滅してます。怖い話ですけど、逆に言えば変わった会社は勝ってる」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S8: AKAGANE NOW ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>あかがねの現在地 &#8212; すでにBPOは始まっている</h3>
+    <p>あかがねは「サービス会社」として60年やってきたが、<br>実態を見ると<strong>すでにコンサル+BPO的な動きを行っている案件が多い。</strong></p>
+    <div class="vs" style="margin-top:8px">
+      <div class="vs-l">
+        <h4>サービス主体（従来型）</h4>
+        <p style="font-size:13px">カタログ制作 → 納品して終わり<br>翻訳 → 納品して終わり<br>Web制作 → 納品して終わり</p>
+        <p style="font-size:11px;color:var(--ng);margin-top:4px">→ 毎回ゼロから見積もり。価格競争に巻き込まれがち。</p>
+      </div>
+      <div class="vs-r">
+        <h4>実質コンサル+BPO（すでにある）</h4>
+        <p style="font-size:13px">課題ヒアリング → 業務設計 → 運用を年間受託<br>PIMシステム導入提案 + データ運用代行<br>カタログ→Web→EC連携の一括運用</p>
+        <p style="font-size:11px;color:var(--ok);margin-top:4px">→ 年間契約。お客様のプロセスに組み込まれている。</p>
+      </div>
+    </div>
+    <div class="co co-g">
+      <strong>転換のポイント</strong>
+      実態としてやっていることを「コンサル+BPO」と意識的に名付けて提案する。<br>
+      それだけでヒアリングの深さ、提案の射程、契約形態が変わる。<br>
+      お客様にとっては<strong>コスト削減+属人化リスク排除</strong>、あかがねにとっては<strong>安定収益+替えの利かない存在</strong>になる。
+    </div>
+    <div class="co-i">
+      <span class="point">じっくり</span> ここが「腹落ち」させる場面。「右の方、実は皆さんの先輩がやってる案件にありませんか？」と問いかけ、具体名を出さなくても「あ、あれのことか」と思わせる。<br>
+      <span class="point">口語</span> 「やってることは同じでも、『コンサル+BPOです』と意識するだけで、次の提案の幅が全然変わります。ここからはそれを具体的にどうやるかの話に入ります」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S9: CH1 TITLE ===== -->
+<div class="slide slide-ch">
+  <div class="ch-label">CHAPTER 1</div>
+  <h1>AKAGANEのポジショニング</h1>
+  <div class="sub">競合と何が違うのか、どこで勝てるのか</div>
+</div>
+
+<!-- ===== S10: TIER MAP ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>BPO市場の4階層と「Tier 3.5」</h3>
+    <div class="pm">
+      <div class="pm-r"><div class="pm-t" style="background:#2d3748">Tier 1</div><div class="pm-c"><div class="n">総合コンサル型 &#8212; アクセンチュア / デロイト</div><div class="d">戦略+AI基盤+運用。年間億単位。大企業向け。</div></div></div>
+      <div class="pm-r"><div class="pm-t" style="background:#4a5568">Tier 2</div><div class="pm-c"><div class="n">大手BPO専業 &#8212; トランスコスモス / ベルシステム24</div><div class="d">コールセンター・事務代行中心。</div></div></div>
+      <div class="pm-r"><div class="pm-t" style="background:#718096">Tier 3</div><div class="pm-c"><div class="n">印刷系BPO &#8212; 凸版印刷 / 大日本印刷</div><div class="d">大企業向け。自社工場・大規模設備。年間1億〜。輪転機を回す・システムを売ることが目的。</div></div></div>
+      <div class="pm-r pm-hl"><div class="pm-t" style="background:#dd6b20">Tier 3.5</div><div class="pm-c"><div class="n" style="color:#dd6b20">AKAGANE &#8212; 製造業の商品情報BPO</div><div class="d"><strong>課題解決型で細かな運用支援に寄り添う。年間500万〜3,000万。大手中堅製造業、BtoB企業向け。</strong></div></div></div>
+      <div class="pm-r"><div class="pm-t" style="background:#a0aec0">Tier 4</div><div class="pm-c"><div class="n">専門特化型 &#8212; 翻訳会社 / 制作会社</div><div class="d">個別スキル売り。案件単発。</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== S11: TIER 3 vs 3.5 DETAIL ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>大手（Tier 3）とあかがね（Tier 3.5）の違い</h3>
+    <table>
+      <thead><tr><th></th><th>凸版・DNP（Tier 3）</th><th>AKAGANE（Tier 3.5）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>狙い</strong></td><td>輪転機を回したい・自社システムを売りたい</td><td><strong>お客様の課題を解決したい</strong></td></tr>
+        <tr><td><strong>提案力</strong></td><td>自社製品ありきの提案</td><td style="color:var(--ok)"><strong>&#9650; 課題起点のゼロベース提案</strong></td></tr>
+        <tr><td><strong>フットワーク</strong></td><td>大組織（承認に時間がかかる）</td><td style="color:var(--ok)"><strong>&#9650; 少数精鋭で即対応</strong></td></tr>
+        <tr><td><strong>価格柔軟性</strong></td><td>パッケージ価格（大企業向け）</td><td style="color:var(--ok)"><strong>&#9650; 規模に応じて柔軟に設計</strong></td></tr>
+        <tr><td><strong>品質</strong></td><td>標準化された品質</td><td style="color:var(--ok)"><strong>&#9650; お客様ごとのカスタマイズ品質</strong></td></tr>
+        <tr><td><strong>ブランド</strong></td><td style="color:var(--ok)"><strong>&#9650; 大手の信頼・知名度</strong></td><td>中堅企業（知名度は弱い）</td></tr>
+        <tr><td><strong>設備</strong></td><td style="color:var(--ok)"><strong>&#9650; 自社工場・大規模設備</strong></td><td>パートナー網で柔軟に調達</td></tr>
+      </tbody>
+    </table>
+    <div class="co co-o">
+      <strong>あかがねの勝ちパターン</strong>
+      大手が「仕組みに合わせてください」と言う場面で、あかがねは「御社の課題に合わせます」と言える。<br>
+      <strong>提案力 x フットワーク x 価格柔軟性 x 品質</strong>で勝ち、<strong>ブランド x 設備</strong>で負ける。<br>
+      狙うゾーンが違う &#8212; 大手が拾わない「中堅製造業の細かな運用課題」がブルーオーシャン。
+    </div>
+    <div class="co-i">
+      <span class="point">じっくり</span> お客様から「凸版さんにも聞いてみます」と言われた時のことを想像させる。「大手と同じ土俵で戦ったら負けます。でも土俵が違う。大手は仕組みに合わせてくださいと言う。うちは御社に合わせますと言える。ここを自信持って言えるようになりましょう」<br>
+      <span class="point">口語</span> 「凸版さんは輪転機を回したい、システムを売りたい。うちはお客さんの困りごとを解決したい。目的が違うんです」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S12: BPO EVOLUTION ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>BPOの進化 &#8212; あかがねの実態で見る</h3>
+    <table>
+      <thead><tr><th></th><th>BPO 1.0（人で代行）</th><th>BPO 1.5（仕組み化）</th><th>BPO 2.0（AI活用型）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>やり方</strong></td><td>弊社担当が手作業で代行</td><td>システム化・オフショア活用</td><td>AI 70% + 専門家 30%</td></tr>
+        <tr><td><strong>コスト削減</strong></td><td>20-30%</td><td>30-50%</td><td>最大70%</td></tr>
+        <tr><td><strong>あかがね実績</strong></td><td>設計部門に駐在し<br>顧客の資料整理を代行</td><td>PIMシステム導入<br>オフショアDTP</td><td>次世代 &#8595;</td></tr>
+      </tbody>
+    </table>
+    <h4>BPO 2.0 &#8212; AIで何が変わるか（具体例）</h4>
+    <table>
+      <thead><tr><th>業務</th><th>1.0（人）/ 1.5（仕組み）</th><th>2.0（AI活用）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>商品マスタ</strong></td><td>カタログから人が抜き出しコピペ<br>（オフショア・アルバイト）</td><td>クローリング + マルチモーダルAI + LLMで自動生成<br>→ 専門家がチェック</td></tr>
+        <tr><td><strong>翻訳</strong></td><td>翻訳者が全文翻訳</td><td>AI翻訳 + AIポストエディット<br>→ 専門翻訳者が最終品質監修</td></tr>
+        <tr><td><strong>画像制作</strong></td><td>撮影+レタッチ</td><td>AI画像生成 + 人が品質調整</td></tr>
+        <tr><td><strong>業務自動化</strong></td><td>手作業 or RPA</td><td>Claude Codeであらゆる業務を自動化<br>+ 専門分野は人が作業</td></tr>
+        <tr><td><strong>調査・営業PoC</strong></td><td>人が手動で情報収集・デモ作成</td><td>AIが自動収集・プロトタイプ高速生成<br>→ 人が分析・判断</td></tr>
+      </tbody>
+    </table>
+    <div class="co-i">
+      <span class="point">サラッと</span> 上の表は概要だけ触れて、下の具体例をメインに。「1.0から2.0に一気に飛ぶんじゃなくて、1.5を通ってきた会社が多い。うちもそう。大事なのはここから2.0に行くこと」<br>
+      <span class="point">口語</span> 商品マスタの行を指して「昔はカタログ見て人が一個一個コピペしてた。それをオフショアやバイトでやってた。これからはAIがWebから自動で集めて、LLMで整形して、人はチェックだけ。全然違うでしょ？」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S13: CH2 TITLE ===== -->
+<div class="slide slide-ch">
+  <div class="ch-label">CHAPTER 2</div>
+  <h1>BPO営業のフレームワーク</h1>
+  <div class="sub">ヒアリングから提案・運用まで</div>
+</div>
+
+<!-- ===== S14: PHASE OVERVIEW ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>6フェーズの全体像</h3>
+    <div class="flow" style="margin:12px 0;justify-content:center">
+      <div class="fl">Phase 0<br><small>ポジション</small></div><span class="fa">&#9654;</span>
+      <div class="fl hl">Phase 1<br><small>接点</small></div><span class="fa">&#9654;</span>
+      <div class="fl hl">Phase 2<br><small>プロセス可視化</small></div><span class="fa">&#9654;</span>
+      <div class="fl">Phase 3<br><small>課題構造化</small></div><span class="fa">&#9654;</span>
+      <div class="fl">Phase 4<br><small>BPO提案</small></div><span class="fa">&#9654;</span>
+      <div class="fl">Phase 5<br><small>導入・移管</small></div><span class="fa">&#9654;</span>
+      <div class="fl">Phase 6<br><small>定常運用</small></div>
+    </div>
+    <div class="vs" style="margin-top:12px">
+      <div class="vs-l"><h4>サービス売りの入口</h4><p>「何ページですか？ いつまでですか？」</p><p style="font-size:11px;color:var(--ng)">→ 発注仕様（What）を聞いている</p></div>
+      <div class="vs-r"><h4>BPO売りの入口</h4><p>「その業務、今どうやって回されてますか？」</p><p style="font-size:11px;color:var(--ok)">→ ビジネスプロセス（Why / Who）を聞いている</p></div>
+    </div>
+    <div class="co co-p"><strong>分岐点はヒアリングの「思考フレーム」</strong>サービス売りは What（何を作るか）から入る。BPO売りは<strong>Why（なぜ必要か）→ Who（誰がやっているか）</strong>から入る。</div>
+    <div class="co-i">
+      <span class="point">じっくり</span> ここがCh.2の核心。左右を読み上げて「たった一言の違いです。でもこの一言で商談の行き先が完全に変わる」と強調。<br>
+      <span class="point">口語</span> 「WhyとWhoから入ると、お客さんは業務の話をし始めます。Whatから入ると仕様の話で終わる。この後のロールプレイで体感してもらいます」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S15: HEARING FRAMEWORK ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>Phase 2：BPOヒアリングの思考フレームワーク</h3>
+    <p>個別フレーズではなく、<strong>WHY思考 + 5W2H</strong>でプロセス全体を掘り下げる。</p>
+    <table>
+      <thead><tr><th>フレーム</th><th>質問</th><th>狙い</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Why</strong></td><td>なぜその業務が必要か？ 本来の目的は？</td><td>真のニーズの把握</td></tr>
+        <tr><td><strong>Who</strong></td><td>誰がやっているか？ 他にできる人は？</td><td>属人化の特定</td></tr>
+        <tr><td><strong>What</strong></td><td>何を使って（ツール・データ）やっているか？</td><td>現行プロセスの実態</td></tr>
+        <tr><td><strong>When</strong></td><td>いつ・どのくらいの頻度か？</td><td>工数の定量化</td></tr>
+        <tr><td><strong>Where</strong></td><td>どこで止まるか？ どこでやり直しが発生するか？</td><td>ボトルネック・隠れコスト</td></tr>
+        <tr><td><strong>How</strong></td><td>今のやり方で3年後も回せるか？</td><td>「なぜ今」の緊急性</td></tr>
+        <tr><td><strong>How much</strong></td><td>年間でどのくらいの工数・コストがかかっているか？</td><td>ROI算出の根拠</td></tr>
+      </tbody>
+    </table>
+    <div class="co co-y"><strong>特に「Where（どこでやり直すか）」が隠れた金脈</strong>お客様は「やり直し」をコストだと認識していない。「校正3回 x 5人レビュー x 年4回」→ 年間数百時間が消えている。</div>
+    <div class="co-i">
+      <span class="point">サラッと</span> 表は上から順にさらっと読む程度。「全部覚えなくていいです。Why→Whoの順で聞けば自然に他も出てきます」<br>
+      <span class="point">口語</span> Whereだけ強調：「やり直しの回数を聞くと、お客さん自身がハッとします。『言われてみれば毎回3回戻ってますね…』って。ここが提案のネタになる」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S16: CASE STUDY - SUGIMOTO ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>Phase 3〜6：実例で学ぶ &#8212; 杉本商事のケース</h3>
+    <div class="case">
+      <h4>杉本商事 &#8212; サービスからBPOへの進化ストーリー</h4>
+    </div>
+    <div class="case-phase">
+      <div class="case-p">
+        <strong>Phase 3: 当初の課題</strong>
+        ・商品マスタ作成で困っている<br>
+        ・作成リソースが社内に不足<br>
+        ・凸版のガメディオスを採用したが、検索しても商品がヒットしない、UIがわかりづらい
+      </div>
+      <div class="case-p">
+        <strong>Phase 4: 最初のBPO提案</strong>
+        ・10名のリソースをアサイン<br>
+        ・PIMシステム「PIMLUS」を導入<br>
+        ・商品マスタの作成 + 運用を一括受託<br>
+        <span style="color:var(--ok);font-size:11px">→ 最初の2年はここで信頼構築</span>
+      </div>
+    </div>
+    <div class="case-phase">
+      <div class="case-p">
+        <strong>Phase 5: 次の課題 → BPO拡大</strong>
+        ・販売店向けEC発注システム構築の話が出たが<strong>価格で受注できず</strong><br>
+        ・<strong>ターゲットを切り替え：</strong>商品マスタ周りの業務に集中<br>
+        ・基幹システムの情報更新（マスタと同期が必要）<br>
+        ・支店でのECプラットフォーム向け（ミスミ・モノタロウ向け）商品マスタ作成
+      </div>
+      <div class="case-p">
+        <strong>Phase 6: 定常運用 → 継続進化</strong>
+        ・毎年3名体制で<strong>年間2,500万</strong>のマスタ業務 + システム運用を受注<br>
+        ・現在はAIを活用した商品マスタの<strong>リッチ化</strong>を提案中<br>
+        ・BPO業務のさらなる拡大を目指している<br>
+        <span style="color:var(--ok);font-size:11px">→ 案件単発 → 年間2,500万の継続契約に成長</span>
+      </div>
+    </div>
+    <div class="co-i">
+      <span class="point">じっくり</span> この事例が研修のハイライト。4つの箱を順番に指しながらストーリーとして語る。「最初は商品マスタで困ってるって相談から始まった。凸版のシステムが使いづらいと。そこに10人入れて信頼を作った。で、EC構築の話が出たけど価格で負けた。でもここからが面白い…」<br>
+      <span class="point">口語</span> 「負けたところがポイントです。全部取ろうとしなかった。代わりに商品マスタ周りに集中した。結果2,500万の年間契約になってる。これがBPO営業の勝ちパターン」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S17: CASE STUDY LESSONS ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>杉本商事ケースから学ぶ &#8212; BPO営業の勘所</h3>
+    <div class="cols">
+      <div>
+        <h4>Phase 4（提案）の勘所</h4>
+        <div class="co co-b" style="font-size:12px">
+          <strong>「全部取ろうとしない」</strong>
+          EC発注システムは価格で負けた。しかし商品マスタ周りに集中することで、大手が拾わない運用領域でBPOを確立。<br><br>
+          <strong>「まず信頼を作る」</strong>
+          最初の2年は10名体制で課題に応えた。信頼がなければ次の提案（基幹連携・EC向けマスタ）は聞いてもらえない。
+        </div>
+        <h4>Phase 5（移管・拡大）の勘所</h4>
+        <div class="co co-b" style="font-size:12px">
+          <strong>「隣接領域に広げる」</strong>
+          商品マスタ → 基幹システム同期 → ECプラットフォーム向けマスタ。<br>
+          一つの業務で信頼を得たら、その<strong>前後の工程</strong>に提案を広げる。
+        </div>
+      </div>
+      <div>
+        <h4>Phase 6（運用・進化）の勘所</h4>
+        <div class="co co-g" style="font-size:12px">
+          <strong>「AIで進化し続ける」</strong>
+          現在はAIで商品マスタのリッチ化（情報の質向上）を提案。<br>
+          定常運用に留まらず、<strong>改善提案を出し続ける</strong>ことで「業者」→「パートナー」になる。
+        </div>
+        <h4 style="margin-top:16px">この事例の数字</h4>
+        <table>
+          <tbody>
+            <tr><td><strong>当初</strong></td><td>商品マスタ作成（サービス売り）</td></tr>
+            <tr><td><strong>2年後</strong></td><td>年間2,500万のBPO契約</td></tr>
+            <tr><td><strong>体制</strong></td><td>3名常駐（10名→効率化で3名に）</td></tr>
+            <tr><td><strong>現在</strong></td><td>AIリッチ化でさらなる拡大提案中</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="co co-p" style="font-size:12px"><strong>GW3へのヒント</strong> この事例のように「目の前の課題に応える → 信頼構築 → 隣接領域に拡大 → AIで進化」の流れを提案書に組み込めるか？</div>
+    <div class="co-i">
+      <span class="point">サラッと</span> 前スライドのストーリーの「教訓」をまとめるスライド。読ませる形でOK。ただしGW3ヒントの部分だけ口頭で強調：「この後のGW3で提案書を書いてもらいますが、杉本商事みたいにPhaseを分けて書けるかがポイントです」<br>
+      <span class="point">とばしてOK</span> 時間が押している場合、このスライドは飛ばして前スライドの口頭解説でカバー可。
+    </div>
+  </div>
+</div>
+
+<!-- ===== S18: HEARING ADVANCED ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>ヒアリングの実践 &#8212; WHY思考で深掘りする</h3>
+    <p>フレーズの暗記ではなく、<strong>「なぜ？」を繰り返して真の課題に辿り着く</strong>思考法。</p>
+    <table>
+      <thead><tr><th>場面</th><th>表面的な質問（What）</th><th>WHY思考の質問</th></tr></thead>
+      <tbody>
+        <tr><td>「カタログ作って」</td><td>「何ページですか？」</td><td>「なぜ今カタログが必要になったんですか？」<br>「今のカタログはどなたがどう作られてますか？」</td></tr>
+        <tr><td>「翻訳お願い」</td><td>「何語ですか？」</td><td>「翻訳後のデータはどこでどう使われますか？」<br>「海外展開はどこまで広がる予定ですか？」</td></tr>
+        <tr><td>「安くならない？」</td><td>「頑張ります...」</td><td>「年間トータルでどのくらいの費用と工数がかかっていますか？」<br>「まとめることで単価も御社の管理工数も下がります」</td></tr>
+        <tr><td>「他社と比較中」</td><td>「弊社の強みは...」</td><td>「他社さんはどの工程を提案されてますか？」<br>「前後の工程も含めると、分割発注のコストが見えてきます」</td></tr>
+      </tbody>
+    </table>
+    <div class="co co-o"><strong>核心</strong>サービス売りは「お客様の結論（発注仕様）」を受け取る。<br>BPO売りは「お客様の結論」を一度<strong>課題に戻してから</strong>、プロセス全体の提案に再構成する。</div>
+    <div class="co-i">
+      <span class="point">サラッと</span> 表はさっと流す。下のオレンジ枠だけ読み上げて強調。「お客さんは課題を発注仕様に変換してから持ってくる。営業の仕事はそれを一度課題に戻すこと。これがWhy思考の本質です」<br>
+      <span class="point">口語</span> 「この後のロールプレイで嫌でも分かります。まず体験しましょう」と言って、講義パートを締める。
+    </div>
+  </div>
+</div>
+
+<!-- ===== S19: GW1 TITLE ===== -->
+<div class="slide slide-gw"><div class="ch-label">GROUP WORK 1</div><h1>「これ、BPOですよね？」</h1><div class="sub"><span class="badge b-t" style="font-size:14px">30分</span>&emsp;案件カード仕分けワーク</div></div>
+
+<!-- ===== S20: GW1 RULES ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>GW1：ルール</h3>
+    <table>
+      <thead><tr><th>時間</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-t">5分</span></td><td>チーム分け（3〜4人/組）</td></tr>
+        <tr><td><span class="badge b-t">15分</span></td><td>8枚のカードを「サービス / BPO / 深掘り次第」に仕分け + <strong>理由を書く</strong></td></tr>
+        <tr><td><span class="badge b-t">10分</span></td><td>各チーム発表 + 解説</td></tr>
+      </tbody>
+    </table>
+    <div class="co co-p"><strong>判定のヒント（5W2Hで考える）</strong>
+      ・<strong>Who</strong>：属人化しているか？<br>
+      ・<strong>When</strong>：単発か？ 継続か？<br>
+      ・<strong>What</strong>：成果物の納品か？ プロセスの引き受けか？<br>
+      ・<strong>Where</strong>：複数チャネルに跨るか？
+    </div>
+  </div>
+</div>
+
+<!-- ===== S21: GW1 CARDS 1-4 ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>案件カード（1〜4）</h3>
+    <div class="cards">
+      <div class="card"><strong>1. 建材メーカーA社</strong><br>製品カタログ120ページの翻訳（日→英）。原稿Word、納品もWord。年1回の依頼。</div>
+      <div class="card"><strong>2. 照明メーカーB社</strong><br>新製品が出るたびにカタログ・Web・ECの商品情報を更新してほしい。月5〜10製品追加。担当者1名体制。</div>
+      <div class="card"><strong>3. 機械部品メーカーC社</strong><br>会社案内パンフレット8ページのデザイン。社長交代に伴うリニューアル。</div>
+      <div class="card"><strong>4. 化学メーカーD社</strong><br>SDSシート2,000件の多言語翻訳+PDF化+Web掲載を毎年。現在は派遣3名、来年契約終了予定。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== S22: GW1 CARDS 5-8 ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>案件カード（5〜8）</h3>
+    <div class="cards">
+      <div class="card"><strong>5. 住設メーカーE社</strong><br>展示会用のポスター3枚。来月の展示会に間に合わせたい。</div>
+      <div class="card"><strong>6. 電子部品メーカーF社</strong><br>製品DB 8,000件の管理と、カタログ・Web・代理店向け資料を自動生成したい。Excel管理、担当の山田さん（55歳）しか構造を把握していない。</div>
+      <div class="card"><strong>7. 食品機械メーカーG社</strong><br>英語版Webサイト制作。全30ページ、写真撮影込み。</div>
+      <div class="card"><strong>8. 工具メーカーH社</strong><br>毎月の製品スペック変更を、カタログ・Web・代理店ポータルの3箇所に反映。月平均30件。営業アシスタント2名が兼務。</div>
+    </div>
+    <div class="co co-b"><strong>チームで議論</strong>各カードを仕分けし、<strong>なぜそう判断したか</strong>をホワイトボードに書いてください。</div>
+  </div>
+</div>
+
+<!-- ===== INSTRUCTOR: GW1 ANSWER ===== -->
+<div class="slide slide-instr">
+  <div class="instr-badge">INSTRUCTOR ONLY</div>
+  <div class="content">
+    <h3>GW1：模範解答 + 解説のしかた</h3>
+    <table style="font-size:12px">
+      <thead><tr><th>Card</th><th>判定</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span class="badge b-s">サービス</span></td><td>単発・Word納品・年1回</td></tr>
+        <tr><td>2</td><td><span class="badge b-b">BPO</span></td><td>継続・複数チャネル・担当1名（属人化）</td></tr>
+        <tr><td>3</td><td><span class="badge b-s">サービス</span></td><td>単発・成果物納品型</td></tr>
+        <tr><td>4</td><td><span class="badge b-b">BPO</span></td><td>大量・継続・派遣3名のプロセス丸ごと引き受け</td></tr>
+        <tr><td>5</td><td><span class="badge b-s">サービス</span></td><td>単発・短納期</td></tr>
+        <tr><td>6</td><td><span class="badge b-b">BPO（最典型）</span></td><td>属人化（55歳）・DB→多チャネル・仕組み構築</td></tr>
+        <tr><td>7</td><td><span class="badge b-g">深掘り次第</span></td><td>単発ならサービス。更新運用含めばBPO化可能</td></tr>
+        <tr><td>8</td><td><span class="badge b-b">BPO</span></td><td>継続・3箇所反映プロセス・兼務体制</td></tr>
+      </tbody>
+    </table>
+    <div class="co-i">
+      <strong><span class="point">POINT!</span> カード7の解説が最も重要</strong>
+      「Web制作は普通サービスですが、『作った後誰が更新しますか？』と聞けばBPOに広がります。入口がサービスでも出口をBPOにできるかが営業の腕です。」<br><br>
+      <strong><span class="point">POINT!</span> 判定が割れたチームを褒める</strong>
+      「割れたチームほど良い議論ができています。実際の営業でもグレーゾーンが多い。大事なのは常に『これBPOにできないか？』と考える癖です。」<br><br>
+      <strong><span class="point">話し方</span> 各チーム発表後</strong>
+      正解を言う前に「他のチームと違う判定になったカードはありますか？」と聞く → 議論を誘発してから解説に入る。
+    </div>
+  </div>
+</div>
+
+<!-- ===== S23: GW2 TITLE ===== -->
+<div class="slide slide-gw"><div class="ch-label">GROUP WORK 2</div><h1>ヒアリング・ロールプレイ</h1><div class="sub"><span class="badge b-t" style="font-size:14px">40分</span>&emsp;WHY思考で深掘りヒアリング</div></div>
+
+<!-- ===== S24: GW2 RULES ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>GW2：ルールと役割</h3>
+    <div class="cols">
+      <div>
+        <table>
+          <thead><tr><th>時間</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge b-t">5分</span></td><td>説明+役割決め</td></tr>
+            <tr><td><span class="badge b-t">5分</span></td><td>R1: サービス売りヒアリング</td></tr>
+            <tr><td><span class="badge b-t">5分</span></td><td>R2: BPO売り（WHY思考）ヒアリング</td></tr>
+            <tr><td><span class="badge b-t">10分</span></td><td>チーム振り返り</td></tr>
+            <tr><td><span class="badge b-t">15分</span></td><td>全体共有</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h4>役割（3人1組）</h4>
+        <table><tbody>
+          <tr><td><strong>お客様役</strong></td><td>聞かれたことだけ答える。自分からは出さない。</td></tr>
+          <tr><td><strong>営業役</strong></td><td>R1: What中心 / R2: Why/Who中心</td></tr>
+          <tr><td><strong>観察者</strong></td><td>質問の種類・得られた情報の深さを記録</td></tr>
+        </tbody></table>
+        <div class="co co-r" style="font-size:12px;margin-top:6px"><strong>お客様役の鉄則</strong>聞かれたら答える。深く聞かれたら深い情報を出す。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== S25: GW2 SCENARIO ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>GW2：お客様シナリオ（お客様役のみ閲覧）</h3>
+    <div class="sc" style="border-color:#e53e3e">
+      <h4 style="color:var(--ng)">丸山製作所 技術資料課 田中課長（52歳）</h4>
+      <div class="cols" style="margin-top:8px;font-size:12px">
+        <div>
+          <strong>最初に言うこと：</strong>「製品カタログの英語版を作りたいんですが」<br><br>
+          <strong>すぐ答える情報：</strong><br>・カタログ200P / A4 / 英語版は初<br>・予算300万 / 納期3ヶ月<br><br>
+          <strong>深掘りされたら：</strong><br>・海外展開開始（東南アジア）。来年は中国語も<br>・自分がInDesignで一人で制作<br>・他にInDesign使える人なし<br>・年40品番追加 / 更新年2回
+        </div>
+        <div>
+          <strong>さらに深掘りされたら：</strong><br>・スペックはExcel管理（800品番）<br>・Web更新は別の人が手動（遅れがち）<br>・カタログとWebでスペック相違→クレームに<br>・来年、定年再雇用で週3日勤務。後任未定<br><br>
+          <strong style="color:var(--ng)">本音（信頼できる営業にだけ）：</strong><br>「正直、自分がいなくなったらカタログ作れる人がいない。会社も分かってるけど何をすればいいか分からない」
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== S26: GW2 REFLECTION ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>GW2：振り返りシート</h3>
+    <table>
+      <thead><tr><th style="width:35%">比較項目</th><th>Round 1（What中心）</th><th>Round 2（Why/Who中心）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>質問の数</strong></td><td style="height:40px"></td><td></td></tr>
+        <tr><td><strong>5W2Hのどれを聞けたか</strong></td><td style="height:40px"></td><td></td></tr>
+        <tr><td><strong>お客様の「本音」が出たか</strong></td><td style="height:40px"></td><td></td></tr>
+        <tr><td><strong>提案できる範囲</strong></td><td style="height:40px"></td><td></td></tr>
+        <tr><td><strong>想定受注額</strong></td><td style="height:40px"></td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="co co-p"><strong>考えてみよう</strong>同じお客様、同じ最初の一言。「カタログ作って」の裏にどれだけの課題があったか？</div>
+  </div>
+</div>
+
+<!-- ===== INSTRUCTOR: GW2 MODEL ===== -->
+<div class="slide slide-instr">
+  <div class="instr-badge">INSTRUCTOR ONLY</div>
+  <div class="content">
+    <h3>GW2：模範ヒアリング比較 + 解説のしかた</h3>
+    <div class="cols">
+      <div>
+        <h4 style="color:var(--ng);font-size:13px">Round 1: What中心（典型）</h4>
+        <div class="dl">
+          <div class="dl-r"><div class="dl-w s">営業</div><div class="dl-t sb">何ページですか？</div></div>
+          <div class="dl-r"><div class="dl-w s">営業</div><div class="dl-t sb">A4？納期は？</div></div>
+          <div class="dl-r"><div class="dl-w s">営業</div><div class="dl-t sb">見積もりしますね</div></div>
+        </div>
+        <p style="font-size:11px;color:var(--ng)">→ 提案：英語版制作300万（単発）<br>→ 田中の本当の課題には一切触れていない</p>
+      </div>
+      <div>
+        <h4 style="color:var(--ok);font-size:13px">Round 2: Why/Who中心（模範）</h4>
+        <div class="dl">
+          <div class="dl-r"><div class="dl-w s">営業</div><div class="dl-t sb">なぜ英語版が必要に？海外展開ですか？</div></div>
+          <div class="dl-r"><div class="dl-w s">営業</div><div class="dl-t sb">今のカタログはどなたが？</div></div>
+          <div class="dl-r"><div class="dl-w s">営業</div><div class="dl-t sb">お一人で？他にできる方は？</div></div>
+          <div class="dl-r"><div class="dl-w s">営業</div><div class="dl-t sb">Webのスペックとの相違は？</div></div>
+          <div class="dl-r"><div class="dl-w s">営業</div><div class="dl-t sb">今後の体制は...？</div></div>
+        </div>
+        <p style="font-size:11px;color:var(--ok)">→ 提案：製品情報BPO（年間契約）</p>
+      </div>
+    </div>
+    <div class="co-i">
+      <strong><span class="point">POINT!</span> 核心を伝える</strong>
+      「同じ一言から始まって着地が全く違う。営業の仕事は<strong>発注仕様を課題に戻す</strong>こと。お客様は課題を発注仕様に変換してから持ってくる。それをWhy思考で元に戻す。」<br><br>
+      <strong><span class="point">POINT!</span> 田中の本音について</strong>
+      「本音（属人化の不安）は聞かれないと出てこない。R2で本音が出たチームは、信頼を短時間で作れる質問ができた証拠。どの質問で出たか振り返ってみてください。」<br><br>
+      <strong><span class="point">話し方</span> 振り返りシートで</strong>
+      「R1とR2で質問の数は何問違いましたか？」→ 数えさせる → 「R2の方が多い。なぜか？ Whyで聞くと答えが次の質問を生むから。What（仕様確認）は行き止まりになりやすい。」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S27: GW3 TITLE ===== -->
+<div class="slide slide-gw"><div class="ch-label">GROUP WORK 3</div><h1>BPO提案書を作れ</h1><div class="sub"><span class="badge b-t" style="font-size:14px">50分</span>&emsp;杉本商事ケースを参考に、丸山製作所への提案書を作成</div></div>
+
+<!-- ===== S28: GW3 FORMAT ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>GW3：提案書フォーマット（A3用紙に記入）</h3>
+    <table style="font-size:12px">
+      <tbody>
+        <tr><td style="width:28%;font-weight:700;background:var(--acc-l)">1. 御社の現状</td><td>ヒアリングから分かったことを3〜5点</td></tr>
+        <tr><td style="font-weight:700;background:var(--acc-l)">2. 課題の整理（3つ）</td><td>構造的課題に絞る</td></tr>
+        <tr><td style="font-weight:700;background:var(--ng-bg)">3. 放置すると（1年後/3年後）</td><td>リスクシナリオ</td></tr>
+        <tr><td style="font-weight:700;background:var(--acc-l)">4. ご提案内容（Phase分け）</td><td>杉本商事のように「まず信頼構築 → 隣接領域に拡大」</td></tr>
+        <tr><td style="font-weight:700;background:var(--acc-l)">5. AI活用による効果</td><td>BPO 2.0の具体例</td></tr>
+        <tr><td style="font-weight:700;background:var(--ok-bg)">6. 期待効果（数字で）</td><td>工数 / リードタイム / 品質</td></tr>
+        <tr><td style="font-weight:700;background:var(--ng-bg)">7. なぜ今やるべきか</td><td></td></tr>
+        <tr><td style="font-weight:700;background:var(--acc-l)">8. 概算費用（最後に書く）</td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="cols" style="margin-top:6px">
+      <div class="co co-y" style="margin:0;font-size:12px"><strong>ルール</strong>5分 説明 → 30分 作成 → 15分 発表+投票</div>
+      <div class="co co-b" style="margin:0;font-size:12px"><strong>評価（各25点）</strong>課題の深さ / 提案の広さ / 数字 / 「なぜ今」</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INSTRUCTOR: GW3 MODEL ===== -->
+<div class="slide slide-instr">
+  <div class="instr-badge">INSTRUCTOR ONLY</div>
+  <div class="content">
+    <h3>GW3：模範解答 + 解説のしかた</h3>
+    <table style="font-size:11px">
+      <tbody>
+        <tr><td style="width:22%;font-weight:700;background:var(--acc-l)">1. 現状</td><td>田中課長がInDesign一人制作 / Excel 800品番 / Web手動更新（遅延）/ スペック不一致→クレーム / 来年週3、後任未定</td></tr>
+        <tr><td style="font-weight:700;background:var(--acc-l)">2. 課題</td><td>1.属人化（後任なし） 2.データ不整合（カタログ/Web別経路） 3.多言語対応（現体制で不能）</td></tr>
+        <tr><td style="font-weight:700;background:var(--ng-bg)">3. 放置リスク</td><td>1年後:更新遅延、英語版更新不能 / 3年後:ノウハウ消失、海外案件を競合に奪われる</td></tr>
+        <tr><td style="font-weight:700;background:var(--acc-l)">4. 提案</td><td>P1:英語版制作+業務文書化 / P2:DB構築+自動組版 / P3:月次更新代行+多言語展開</td></tr>
+        <tr><td style="font-weight:700;background:var(--acc-l)">5. AI効果</td><td>翻訳:コスト40%減 / DB→カタログ/Web自動反映 / AI翻訳で中国語低コスト追加</td></tr>
+        <tr><td style="font-weight:700;background:var(--ok-bg)">6. 効果</td><td>工数:月40h→5h / LT:2ヶ月→2週間 / 不整合:ゼロ</td></tr>
+        <tr><td style="font-weight:700;background:var(--ng-bg)">7. なぜ今</td><td>田中課長が週5の「今」が移管の最後のチャンス</td></tr>
+        <tr><td style="font-weight:700;background:var(--acc-l)">8. 費用</td><td>P1:350万 / P2:200万 / P3:月25万（年間600万）</td></tr>
+      </tbody>
+    </table>
+    <div class="co-i">
+      <strong><span class="point">POINT!</span> 費用の順番</strong>
+      「費用を最後に書いたチームは正解。先に『放置するとどうなるか』を見せてから費用を出すと、350万が投資に見える。」<br><br>
+      <strong><span class="point">POINT!</span> P1に英語版カタログを含めた意味</strong>
+      「お客様の最初の依頼（英語版）を無視してBPOだけ提案すると『まずカタログ作ってよ』と言われる。目の前のニーズに応えながらプロセス全体を提案する &#8212; 杉本商事と同じ構図。」<br><br>
+      <strong><span class="point">POINT!</span> 最強のクロージング</strong>
+      「『田中さんが週3になる前が最後のチャンス』&#8212; これが言えるのはWHY思考でヒアリングした営業だけ。仕様を聞いただけの営業は、この材料を持っていない。」<br><br>
+      <strong><span class="point">話し方</span> 投票後</strong>
+      「勝ったチームに共通しているのは何か？」→ 受講者に考えさせる → 「課題が深い、放置リスクが具体的、数字がある &#8212; すべてヒアリングの質の違い。」
+    </div>
+  </div>
+</div>
+
+<!-- ===== S29: CLOSING ===== -->
+<div class="slide">
+  <div class="content">
+    <h3>全体振り返り</h3>
+    <table>
+      <thead><tr><th>ワーク</th><th>体験</th><th>身につく力</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GW1</strong></td><td>サービスとBPOの境界は明確でない</td><td>「BPOにできないか？」と考える<strong>視点</strong></td></tr>
+        <tr><td><strong>GW2</strong></td><td>WHY思考で聞くと情報の深さが変わる</td><td>プロセス全体を聞き出す<strong>質問力</strong></td></tr>
+        <tr><td><strong>GW3</strong></td><td>ヒアリング情報が提案の根拠になる</td><td>お客様が上司を説得できる武器を渡す<strong>提案力</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="co co-g" style="margin-top:12px">
+      <strong>明日からの行動</strong>
+      1. 依頼が来たら見積もる前に「<strong>なぜ今それが必要ですか？</strong>」と聞く（Why思考）<br>
+      2. 5W2Hで「<strong>誰が / どこでやり直すか / 3年後も同じ体制か</strong>」を掘り下げる<br>
+      3. 提案書は<strong>費用を最後</strong>に。先に「放置したらどうなるか」を見せる<br>
+      4. 杉本商事のように「<strong>まず信頼 → 隣接領域に広げる</strong>」戦略を意識する
+    </div>
+  </div>
+</div>
+
+<!-- ===== S30: FINAL ===== -->
+<div class="slide" style="background:linear-gradient(135deg,var(--pri),#2c5282);color:#fff;justify-content:center;align-items:center;text-align:center">
+  <div style="max-width:720px">
+    <p style="font-size:18px;opacity:.8;margin-bottom:24px;color:#fff">本日のまとめ</p>
+    <h1 style="font-size:26px;line-height:1.8;font-weight:700">
+      「カタログ作って」と言われて<br>見積もりを出すのは誰でもできる。<br><br>
+      「カタログ作って」の裏にある<br>ビジネスプロセスの課題を聞き出して<br>プロセスごと引き受ける提案ができるのが<br><br>
+      <span style="border-bottom:3px solid #f6ad55">あかがねの営業。</span>
+    </h1>
+  </div>
+</div>
+
+</div>
+<div class="nav"><span class="counter" id="counter">1 / 33</span><button onclick="go(-1)">&#9664;</button><button onclick="go(1)">&#9654;</button></div>
+<script>
+const slides=document.querySelectorAll('.slide');let cur=0;
+function show(n){if(n<0||n>=slides.length)return;slides[cur].classList.remove('active');cur=n;slides[cur].classList.add('active');document.getElementById('counter').textContent=(cur+1)+' / '+slides.length}
+function go(d){show(cur+d)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+document.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')return;e.clientX/window.innerWidth>.5?go(1):go(-1)});
+</script>
+</body>
+</html>
